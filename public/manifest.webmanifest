@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "SHAKH Marketplace",
+  "short_name": "SHAKH",
+  "description": "SHAKH marketplace and delivery platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#f97316",
+  "icons": []
+}
