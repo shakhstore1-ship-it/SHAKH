@@ -15,8 +15,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@supabase/ssr": "0.6.1",
-    "@supabase/supabase-js": "2.89.0",
+    "@supabase/ssr": "0.10.0",
+    "@supabase/supabase-js": "2.100.1",
     "next": "15.5.9",
     "next-intl": "4.5.3",
     "react": "19.1.1",
