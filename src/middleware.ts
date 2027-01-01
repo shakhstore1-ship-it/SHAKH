@@ -11,16 +11,22 @@ export async function middleware(request: NextRequest) {
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+
+        // Prevent shared caches from storing a response that contains refreshed auth cookies.
+        for (const [header, value] of Object.entries(headers)) {
+          response.headers.set(header, value);
+        }
       }
     }
   });
 
-  // Refresh/validate the user session. Authorization must still be enforced by server actions and RLS.
-  await supabase.auth.getUser();
+  // Verify the JWT before downstream server components use its claims.
+  // Authorization still belongs in protected server handlers and database RLS.
+  await supabase.auth.getClaims();
   return response;
 }
 
