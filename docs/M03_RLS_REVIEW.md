@@ -12,6 +12,7 @@ The owner confirmed the Supabase project as SHAKH's production target. The owner
 - No DDL or migration was executed in production.
 - No user, order, wallet, or ledger data was modified.
 - The SQL and pgTAP tests in this folder are review candidates only.
+- A GitHub feature branch, `m03/schema-rls-hardening`, contains the candidate files; `main` was not changed by M03.
 
 A Supabase development branch was quoted at USD 0.01344 per hour. No branch-cost confirmation was obtained.
 
@@ -46,9 +47,17 @@ Verified through Supabase project tools:
 3. Restricts future public-schema table, function, and sequence defaults created by the `postgres` role. Existing object grants are not changed.
 4. Does not alter wallet balances, ledger entries, orders, roles, or other user data.
 
+## Migration-history source gap
+
+The repository did not contain SQL source files for the two migrations already recorded in the production history (`20261231212450` and `20270101114242`). Only their version/name metadata was visible in the read-only audit.
+
+Before using `supabase db reset` or `supabase db push`, recover and review the full schema/migration baseline or create a verified baseline snapshot. Do not create empty placeholder migrations for those versions. A local reset/test from an incomplete migration history would not reproduce the production schema and cannot provide valid RLS evidence.
+
+The included `supabase/config.toml` has a local-only project identity and no production remote configured.
+
 ## Verification plan
 
-Run the two SQL test files with `supabase test db` against an isolated branch:
+Run the two SQL test files with `supabase test db` against an isolated branch or disposable local stack that has first been populated from the verified baseline:
 
 - `supabase/tests/shop_captains_rls_test.sql`
 - `supabase/tests/m03_database_security_test.sql`
@@ -67,4 +76,4 @@ Default privileges owned by `supabase_admin` were observed to remain broad. The 
 
 ## Acceptance status
 
-M03 is **not complete** until the migration has been applied to an isolated test branch, all pgTAP tests pass, advisors are rechecked, a migration rollback/recovery plan is reviewed, and the approved production migration is executed and verified.
+M03 is **not complete** until the migration-history baseline has been recovered, the migration has been applied to an isolated test environment, all pgTAP tests pass, advisors are rechecked, a migration rollback/recovery plan is reviewed, and the approved production migration is executed and verified.
