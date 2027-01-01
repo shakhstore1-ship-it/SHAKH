@@ -17,9 +17,8 @@ export async function middleware(request: NextRequest) {
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
 
         // Prevent shared caches from storing a response that contains refreshed auth cookies.
-        for (const header of ["cache-control", "expires", "pragma"]) {
-          const value = headers.get(header);
-          if (value) response.headers.set(header, value);
+        for (const [header, value] of Object.entries(headers)) {
+          response.headers.set(header, value);
         }
       }
     }
